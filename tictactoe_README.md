@@ -710,3 +710,22 @@ Do not change several things at once if the goal is to understand which change a
 ```
 
 This is the current Tic-Tac-Toe DQN pipeline.
+
+## Browser deployment
+
+The browser game is in `web/`. It runs the trained DQN directly in the browser, so it does not need a Python API or paid server. The GitHub Actions workflow exports the weights from `tictactoe_model.pth` and deploys the static site to GitHub Pages.
+
+To deploy:
+
+1. In the repository on GitHub, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+2. Push a commit to `main`, or run **Deploy browser game to GitHub Pages** from the **Actions** tab.
+3. When the workflow succeeds, open the Pages URL shown in the deployment job. For this repository it is `https://old-daoist.github.io/TicTacToe-with-Reinforced-Learning/`.
+
+To run it locally, export the browser weights and serve the repository root over HTTP:
+
+```bash
+python scripts/export_web_model.py
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000/web/`. Opening `web/index.html` directly as a file will not work because browsers block the model fetch.
