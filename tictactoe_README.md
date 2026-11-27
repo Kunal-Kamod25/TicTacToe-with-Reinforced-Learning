@@ -719,7 +719,7 @@ To deploy:
 
 1. In the repository on GitHub, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
 2. Push a commit to `main`, or run **Deploy browser game to GitHub Pages** from the **Actions** tab.
-3. When the workflow succeeds, open the Pages URL shown in the deployment job. For this repository it is `https://old-daoist.github.io/TicTacToe-with-Reinforced-Learning/`.
+3. When the workflow succeeds, open the Pages URL shown in the deployment job. For your fork it is `https://kunal-kamod25.github.io/TicTacToe-with-Reinforced-Learning/`.
 
 To run it locally, export the browser weights and serve the repository root over HTTP:
 
